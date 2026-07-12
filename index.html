@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pokédex — #30ProjetosJavaScript</title>
+    <meta
+      name="description"
+      content="Pokédex interativa com HTML, CSS e JavaScript Vanilla, conectada à PokéAPI."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Rajdhani:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="linhas-varredura" aria-hidden="true"></div>
+
+    <header class="cabecalho-pokedex">
+      <div class="marca">
+        <p class="marca__selo">#30ProjetosJavaScript</p>
+        <h1 class="marca__titulo">Pokédex</h1>
+        <p class="marca__subtitulo">
+          Explore o mundo Pokémon com dados oficiais da PokéAPI
+        </p>
+      </div>
+    </header>
+
+    <main class="painel-pokedex">
+      <section class="controles" aria-label="Controles de busca">
+        <form class="formulario-busca" id="formulario-busca">
+          <label class="apenas-leitor" for="campo-busca">Buscar Pokémon</label>
+          <input
+            type="search"
+            id="campo-busca"
+            name="busca"
+            placeholder="Buscar por nome ou ID..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="submit" class="botao botao--principal">Buscar</button>
+          <button
+            type="button"
+            class="botao botao--secundario"
+            id="botao-limpar"
+            hidden
+          >
+            Limpar
+          </button>
+        </form>
+        <p class="mensagem-status" id="mensagem-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section
+        class="grade-pokemons"
+        id="grade-pokemons"
+        aria-label="Lista de Pokémon"
+      ></section>
+
+      <div class="area-carregar-mais">
+        <button type="button" class="botao botao--carregar" id="botao-carregar-mais">
+          Carregar Mais
+        </button>
+      </div>
+    </main>
+
+    <div class="modal" id="modal" hidden>
+      <div class="modal__fundo" data-fechar-modal></div>
+      <div
+        class="modal__janela"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-nome"
+      >
+        <button
+          type="button"
+          class="modal__fechar"
+          data-fechar-modal
+          aria-label="Fechar"
+        >
+          ×
+        </button>
+        <div class="modal__conteudo" id="modal-conteudo"></div>
+      </div>
+    </div>
+
+    <script src="js/app.js" type="module"></script>
+  </body>
+</html>

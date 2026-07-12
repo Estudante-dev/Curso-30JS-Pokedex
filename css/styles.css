@@ -1,0 +1,522 @@
+:root {
+  --vermelho: #c62828;
+  --vermelho-escuro: #8e1b1b;
+  --vermelho-brilho: #ff5252;
+  --painel: #1a1d23;
+  --painel-claro: #252a33;
+  --tela: #0f1218;
+  --texto: #f4f6f8;
+  --texto-suave: #9aa3b2;
+  --branco: #ffffff;
+  --borda: rgba(255, 255, 255, 0.08);
+  --sombra: 0 18px 40px rgba(0, 0, 0, 0.45);
+  --raio: 18px;
+  --fonte-titulo: "Orbitron", sans-serif;
+  --fonte-corpo: "Rajdhani", sans-serif;
+
+  --tipo-normal: #a8a878;
+  --tipo-fire: #f08030;
+  --tipo-water: #6890f0;
+  --tipo-electric: #f8d030;
+  --tipo-grass: #78c850;
+  --tipo-ice: #98d8d8;
+  --tipo-fighting: #c03028;
+  --tipo-poison: #a040a0;
+  --tipo-ground: #e0c068;
+  --tipo-flying: #a890f0;
+  --tipo-psychic: #f85888;
+  --tipo-bug: #a8b820;
+  --tipo-rock: #b8a038;
+  --tipo-ghost: #705898;
+  --tipo-dragon: #7038f8;
+  --tipo-dark: #705848;
+  --tipo-steel: #b8b8d0;
+  --tipo-fairy: #ee99ac;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--fonte-corpo);
+  color: var(--texto);
+  background:
+    radial-gradient(circle at top left, rgba(198, 40, 40, 0.28), transparent 35%),
+    radial-gradient(circle at bottom right, rgba(104, 144, 240, 0.12), transparent 30%),
+    linear-gradient(160deg, #10131a 0%, #1c212b 45%, #12151c 100%);
+  letter-spacing: 0.02em;
+}
+
+.linhas-varredura {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    rgba(0, 0, 0, 0.05) 3px
+  );
+  opacity: 0.35;
+}
+
+.apenas-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cabecalho-pokedex,
+.painel-pokedex {
+  position: relative;
+  z-index: 1;
+}
+
+.cabecalho-pokedex {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 1rem;
+}
+
+.marca__selo {
+  margin: 0 0 0.35rem;
+  color: var(--vermelho-brilho);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.marca__titulo {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  line-height: 1;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #fff 10%, #ffcdd2 55%, #ef5350);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 8px 24px rgba(198, 40, 40, 0.25);
+}
+
+.marca__subtitulo {
+  margin: 0.75rem 0 0;
+  max-width: 34rem;
+  color: var(--texto-suave);
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.painel-pokedex {
+  max-width: 1120px;
+  margin: 0 auto 3rem;
+  padding: 1.25rem;
+  border: 1px solid var(--borda);
+  border-radius: 28px;
+  background:
+    linear-gradient(180deg, rgba(198, 40, 40, 0.18), transparent 18%),
+    linear-gradient(180deg, var(--painel), #14171d);
+  box-shadow: var(--sombra);
+}
+
+.controles {
+  display: grid;
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border-radius: 18px;
+  background: var(--tela);
+  border: 1px solid var(--borda);
+}
+
+.formulario-busca {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 0.75rem;
+}
+
+#campo-busca {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: #171b22;
+  color: var(--branco);
+  font: inherit;
+  font-size: 1.05rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#campo-busca:focus {
+  border-color: rgba(239, 83, 80, 0.7);
+  box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.25);
+}
+
+.botao {
+  min-height: 48px;
+  padding: 0.7rem 1.15rem;
+  border: none;
+  border-radius: 12px;
+  font-family: var(--fonte-corpo);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.botao:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.botao:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.botao--principal {
+  background: linear-gradient(180deg, var(--vermelho-brilho), var(--vermelho));
+  color: var(--branco);
+  box-shadow: 0 8px 18px rgba(198, 40, 40, 0.35);
+}
+
+.botao--secundario {
+  background: transparent;
+  color: var(--texto-suave);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.botao--carregar {
+  min-width: 220px;
+  background: linear-gradient(180deg, #3a404c, #2a303a);
+  color: var(--branco);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.botao--carregar:hover:not(:disabled) {
+  background: linear-gradient(180deg, #4a5160, #333a46);
+}
+
+.mensagem-status {
+  min-height: 1.25rem;
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 1rem;
+}
+
+.grade-pokemons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.1rem;
+}
+
+.cartao-pokemon {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 1.15rem 1rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--raio);
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--destaque-cartao) 28%, #1d222b),
+    #171b22 70%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  text-align: center;
+  overflow: hidden;
+  animation: entrada-cartao 0.35s ease both;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cartao-pokemon::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 4px;
+  background: var(--destaque-cartao);
+  opacity: 0.9;
+}
+
+.cartao-pokemon:hover,
+.cartao-pokemon:focus-visible {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.35),
+    0 0 0 1px color-mix(in srgb, var(--destaque-cartao) 45%, transparent);
+  outline: none;
+}
+
+.cartao-pokemon__id {
+  align-self: flex-end;
+  margin: 0;
+  color: color-mix(in srgb, var(--destaque-cartao) 70%, white);
+  font-family: var(--fonte-titulo);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
+.cartao-pokemon__imagem {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.35));
+  transition: transform 0.25s ease;
+}
+
+.cartao-pokemon:hover .cartao-pokemon__imagem {
+  transform: scale(1.08);
+}
+
+.cartao-pokemon__nome {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.tipos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.selo-tipo {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--cor-tipo);
+  color: #111;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.area-carregar-mais {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.75rem;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.modal__fundo {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 8, 12, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.modal__janela {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 480px);
+  max-height: min(90vh, 720px);
+  overflow: auto;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--destaque-modal, var(--vermelho)) 30%, #1d222b),
+      #141820 55%
+    );
+  box-shadow: var(--sombra);
+  animation: entrada-modal 0.28s ease;
+}
+
+.modal__fechar {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.85rem;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--branco);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal__conteudo {
+  padding: 1.5rem 1.35rem 1.6rem;
+}
+
+.modal-destaque {
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  text-align: center;
+}
+
+.modal-destaque img {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.4));
+}
+
+.modal-destaque__id {
+  margin: 0;
+  color: var(--texto-suave);
+  font-family: var(--fonte-titulo);
+  font-size: 0.85rem;
+}
+
+.modal-destaque__nome {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: 1.7rem;
+  text-transform: capitalize;
+}
+
+.modal-info {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1rem 0 1.25rem;
+  color: var(--texto-suave);
+  font-size: 1rem;
+}
+
+.estatisticas {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.estatisticas__titulo {
+  margin: 0 0 0.25rem;
+  font-family: var(--fonte-titulo);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffcdd2;
+}
+
+.estatistica {
+  display: grid;
+  grid-template-columns: 72px 1fr 40px;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.estatistica__rotulo {
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+}
+
+.estatistica__barra {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.estatistica__preenchimento {
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--destaque-modal, var(--vermelho)) 70%, white),
+    var(--destaque-modal, var(--vermelho))
+  );
+  animation: preencher-barra 0.7s ease forwards;
+}
+
+.estatistica__valor {
+  text-align: right;
+  font-weight: 700;
+}
+
+.estado-vazio,
+.estado-erro {
+  grid-column: 1 / -1;
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 1.15rem;
+}
+
+@keyframes entrada-cartao {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes entrada-modal {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes preencher-barra {
+  to {
+    width: var(--largura-barra);
+  }
+}
+
+@media (max-width: 640px) {
+  .formulario-busca {
+    grid-template-columns: 1fr;
+  }
+
+  .painel-pokedex {
+    border-radius: 20px;
+    padding: 1rem;
+  }
+
+  .estatistica {
+    grid-template-columns: 64px 1fr 36px;
+  }
+}
